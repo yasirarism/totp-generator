@@ -53,10 +53,10 @@ const app = Vue.createApp({
 
     this.clipboardButton = new ClipboardJS('#clipboard-button');
     this.clipboardButton.on('success', () => {
-      this.showToast('OTP copied to clipboard');
+      this.showToast('OTP copied to clipboard', 'success');
     });
     this.clipboardButton.on('error', () => {
-      this.showToast('Unable to copy OTP');
+      this.showToast('Unable to copy OTP', 'error');
     });
     this.setCopyrightYear();
   },
@@ -94,13 +94,26 @@ const app = Vue.createApp({
       document.getElementById("qr").innerHTML = "";
       var qrcode = new QRCode(document.getElementById("qr"), this.uri);
     },
-    showToast: function (message) {
+    showToast: function (message, type) {
       const toast = document.getElementById('toast');
-      if (!toast) {
+      const toastMessage = document.getElementById('toast-message');
+      const successIcon = document.getElementById('toast-icon-success');
+      const errorIcon = document.getElementById('toast-icon-error');
+      if (!toast || !toastMessage) {
         return;
       }
 
-      toast.textContent = message;
+      const isError = type === 'error';
+      toast.classList.toggle('is-error', isError);
+      toastMessage.textContent = message;
+
+      if (successIcon) {
+        successIcon.hidden = isError;
+      }
+      if (errorIcon) {
+        errorIcon.hidden = !isError;
+      }
+
       toast.classList.add('is-visible');
 
       if (this.toastTimeout) {
@@ -109,7 +122,7 @@ const app = Vue.createApp({
 
       this.toastTimeout = setTimeout(() => {
         toast.classList.remove('is-visible');
-      }, 2000);
+      }, 2200);
     },
     setCopyrightYear: function () {
       const yearEl = document.getElementById('copyright-year');
