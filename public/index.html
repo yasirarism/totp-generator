@@ -94,7 +94,6 @@
     .toast {
       --toast-pad-x: max(0.75rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
       --toast-pad-top: max(0.85rem, env(safe-area-inset-top, 0px));
-      --toast-pad-bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
       position: fixed;
       top: var(--toast-pad-top);
       left: 50%;
@@ -115,12 +114,13 @@
       position: relative;
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      justify-content: center;
       width: 100%;
       min-height: 3.15rem;
-      padding: 0.8rem 1rem;
+      padding: 0.8rem 1.15rem;
       overflow: hidden;
       color: #eef6ff;
+      text-align: center;
       border-radius: 18px;
       border: 1px solid rgba(255, 255, 255, 0.28);
       background:
@@ -154,30 +154,9 @@
       border-radius: 50%;
       background: radial-gradient(circle, rgba(154, 208, 255, 0.35) 0%, rgba(154, 208, 255, 0) 70%);
     }
-    .toast__icon {
-      position: relative;
-      z-index: 1;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      width: 2rem;
-      height: 2rem;
-      border-radius: 999px;
-      color: #0b1220;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(154, 208, 255, 0.55));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        0 6px 14px rgba(8, 20, 40, 0.28);
-    }
-    .toast__icon svg {
-      width: 1rem;
-      height: 1rem;
-      display: block;
-    }
     .toast__message {
       position: relative;
       z-index: 1;
-      flex: 1 1 auto;
       min-width: 0;
       font-size: clamp(0.85rem, 2.6vw, 0.98rem);
       font-weight: 600;
@@ -186,24 +165,14 @@
       overflow-wrap: anywhere;
       word-break: break-word;
     }
-    .toast.is-error .toast__icon {
-      color: #fff4f4;
-      background: linear-gradient(160deg, rgba(255, 176, 176, 0.9), rgba(255, 92, 92, 0.65));
-    }
 
     @media screen and (max-width: 768px) {
       .toast {
-        top: auto;
-        bottom: var(--toast-pad-bottom);
         width: min(calc(100vw - 1.5rem), 24rem);
-        transform: translate3d(-50%, 12px, 0) scale(0.96);
-      }
-      .toast.is-visible {
-        transform: translate3d(-50%, 0, 0) scale(1);
       }
       .toast__glass {
-        gap: 0.65rem;
-        padding: 0.75rem 0.9rem;
+        min-height: 2.85rem;
+        padding: 0.7rem 0.95rem;
         border-radius: 16px;
       }
     }
@@ -212,10 +181,6 @@
       .toast {
         width: calc(100vw - 1rem);
         max-width: none;
-      }
-      .toast__icon {
-        width: 1.75rem;
-        height: 1.75rem;
       }
     }
 
@@ -240,7 +205,7 @@
   <script defer src="js/assets/otpauth-9.1.3.min.js"></script>
   <script defer src="js/assets/clipboard-2.0.6.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/davidshimjs-qrcodejs@0.0.2/qrcode.min.js" integrity="sha256-xUHvBjJ4hahBW8qN9gceFBibSFUzbe9PNttUvehITzY=" crossorigin="anonymous"></script>
-  <script defer src="js/app.js?v=1.3"></script>
+  <script defer src="js/app.js?v=1.4"></script>
 
   <section id="app" class="section glass-panel" v-cloak>
 
@@ -309,14 +274,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
     <div class="toast__glass">
-      <span class="toast__icon" aria-hidden="true">
-        <svg id="toast-icon-success" viewBox="0 0 16 16" fill="none">
-          <path d="M3.2 8.3 6.1 11.2 12.8 4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <svg id="toast-icon-error" viewBox="0 0 16 16" fill="none" hidden>
-          <path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-      </span>
       <span id="toast-message" class="toast__message"></span>
     </div>
   </div>

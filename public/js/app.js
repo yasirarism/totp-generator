@@ -53,10 +53,10 @@ const app = Vue.createApp({
 
     this.clipboardButton = new ClipboardJS('#clipboard-button');
     this.clipboardButton.on('success', () => {
-      this.showToast('OTP copied to clipboard', 'success');
+      this.showToast('OTP copied to clipboard');
     });
     this.clipboardButton.on('error', () => {
-      this.showToast('Unable to copy OTP', 'error');
+      this.showToast('Unable to copy OTP');
     });
     this.setCopyrightYear();
   },
